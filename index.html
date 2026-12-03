@@ -100,12 +100,55 @@
 
 <h4>FILOZOFICKE ROZMYSLANIE</h4>
 
+<h2>Cesta k múdrosti</h2>
+<p>Koľko filozofických otázok si už premyslel?</p>
+
+<p id="pocet">Počet otázok: 0</p>
+
+<button onclick="otazka()">Premyslel som si otázku</button>
+
+<p id="sprava">Každá cesta za poznaním sa začína otázkou.</p>
 
 
 
   <p>zdroj:<a href="https://www.youtube.com/watch?v=1A_CAkYt3GY&list=PL8dPuuaLjXtNgK6MZucdYldNkMybYIHKR&index=2">CrashCourse</a>.</p>
 
   <img src="images.jpg" alt="Plato and Aristotle">
+
+
+
+
+<script>
+let pocet = 0;
+
+function otazka() {
+    pocet++;
+
+    document.getElementById("pocet").innerText =
+        "Počet otázok: " + pocet;
+
+    if (pocet == 3) {
+        document.getElementById("sprava").innerText =
+            "Začínaš spochybňovať svoje presvedčenia.";
+    }
+
+    if (pocet == 5) {
+        document.getElementById("sprava").innerText =
+            "Múdrosť začína uvedomením si vlastnej nevedomosti.";
+    }
+
+    if (pocet == 10) {
+        document.getElementById("sprava").innerText =
+            "Gratulujem! Urobil si ďalší krok na ceste k múdrosti!";
+        document.body.style.backgroundColor = "#d9ead3";
+    }
+}
+</script>
+
+
+
+
+
 
 </body>
 </html>
