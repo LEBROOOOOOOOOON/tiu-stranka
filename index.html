@@ -115,6 +115,15 @@
 
   <img src="images.jpg" alt="Plato and Aristotle">
 
+<h1>Hádaj číslo</h1>
+<p>Myslím si číslo od 1 do 100.</p>
+
+<input id="pole" type="number">
+<button id="tlacidlo">Skús</button>
+
+<p id="sprava"></p>
+<p>Pokusy: <span id="pokusy">0</span></p>
+
 
 
 
@@ -143,6 +152,27 @@ function otazka() {
         document.body.style.backgroundColor = "#d9ead3";
     }
 }
+
+ const pole = document.querySelector('#pole');
+  const tlacidlo = document.querySelector('#tlacidlo');
+  const sprava = document.querySelector('#sprava');
+  const vypis = document.querySelector('#pokusy');
+
+  const tajne = Math.floor(Math.random() * 100) + 1;
+  let pokusy = 0;
+
+  tlacidlo.addEventListener('click', () => {
+    const tip = Number(pole.value);
+    // sem príde počítanie pokusov
+
+    if (tip === tajne) {
+      sprava.textContent = 'Trefa!';
+    } else if (tip < tajne) {
+      sprava.textContent = 'Viac.';
+    } else {
+      sprava.textContent = 'Menej.';
+    }
+  });
 </script>
 
 
